@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         statusText = findViewById(R.id.statusText);
         Button btnSelectApp = findViewById(R.id.btnSelectApp);
+        Button btnCreateClone = findViewById(R.id.btnCreateClone);
         Button btnLaunchApp = findViewById(R.id.btnLaunchApp);
         Button btnSettings = findViewById(R.id.btnSettings);
 
@@ -45,10 +46,23 @@ public class MainActivity extends AppCompatActivity {
         licenseGuard = new LicenseGuard();
 
         btnSelectApp.setOnClickListener(v -> showAppPicker());
+        btnCreateClone.setOnClickListener(v -> {
+            statusText.setText("Cloning via root...");
+            new Thread(() -> {
+                String res = slotManager.cloneTargetApp();
+                runOnUiThread(() -> {
+                    Toast.makeText(this, res, Toast.LENGTH_LONG).show();
+                    refreshStatus();
+                });
+            }).start();
+        });
         btnLaunchApp.setOnClickListener(v -> {
-            if (!slotManager.launchTarget(this)) {
-                Toast.makeText(this, "No app selected or cannot launch", Toast.LENGTH_SHORT).show();
-            }
+            new Thread(() -> {
+                boolean ok = slotManager.launchTarget(this);
+                runOnUiThread(() -> {
+                    if (!ok) Toast.makeText(this, "Create clone first or grant root", Toast.LENGTH_SHORT).show();
+                });
+            }).start();
         });
         btnSettings.setOnClickListener(v -> openOwnSettings());
 
