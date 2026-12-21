@@ -9,6 +9,28 @@
         android:id="@+id/statusText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="24dp"
         android:text="CloneSlot Ready"
         android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnSelectApp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Select App (Add to Slot)" />
+
+    <Button
+        android:id="@+id/btnLaunchApp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Launch Selected App" />
+
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="App Info / Settings" />
 </LinearLayout>
